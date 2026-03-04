@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Статьи — ScienceJournal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page">
+    <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="header">
+      <div class="header__logo">ScienceJournal</div>
+      <nav class="header__nav">
+        <ul class="header__menu">
+          <li class="header__menu-item">
+            <a href="index.html" class="header__menu-link">Главная</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="articles.html" class="header__menu-link">Статьи</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="authors.html" class="header__menu-link">Авторам</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="contacts.html" class="header__menu-link">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main__container">
+        <section class="article">
+          <h1 class="article__title">Все публикации</h1>
+          <p class="article__text">Архив научных статей нашего журнала.</p>
+
+          <article
+            style="border-bottom: 1px solid #eee; padding: 1.5rem 0"
+            itemscope
+            itemtype="https://schema.org/ScholarlyArticle"
+          >
+            <h2
+              class="article__subtitle"
+              itemprop="headline"
+              style="margin-top: 0"
+            >
+              <a href="index.html" style="color: #323b50; text-decoration: none"
+                >Влияние квантовых вычислений на современную криптографию</a
+              >
+            </h2>
+            <div class="article__meta" style="margin-bottom: 1rem">
+              <span itemprop="author">Д-р Алексей Смирнов</span> |
+              <time itemprop="datePublished" datetime="2025-11-15"
+                >15 ноября 2025</time
+              >
+            </div>
+            <p class="article__text">
+              В данной статье рассматривается потенциальная угроза, которую
+              представляют квантовые компьютеры для алгоритмов шифрования...
+            </p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

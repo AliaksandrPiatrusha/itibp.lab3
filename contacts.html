@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — ScienceJournal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page">
+    <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="header">
+      <div class="header__logo">ScienceJournal</div>
+      <nav class="header__nav">
+        <ul class="header__menu">
+          <li class="header__menu-item">
+            <a href="index.html" class="header__menu-link">Главная</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="articles.html" class="header__menu-link">Статьи</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="authors.html" class="header__menu-link">Авторам</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="contacts.html" class="header__menu-link">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main__container">
+        <article
+          class="article"
+          itemscope
+          itemtype="https://schema.org/Organization"
+        >
+          <h1 class="article__title" itemprop="name">
+            Редакция ScienceJournal
+          </h1>
+          <p class="article__text" itemprop="description">
+            Научно-практический рецензируемый журнал.
+          </p>
+
+          <h2 class="article__subtitle">Как с нами связаться</h2>
+          <address
+            class="article__text"
+            style="font-style: normal; line-height: 2"
+            itemprop="address"
+            itemscope
+            itemtype="https://schema.org/PostalAddress"
+          >
+            <p>
+              <strong>📍 Адрес:</strong>
+              <span itemprop="addressLocality">г. Минск</span>,
+              <span itemprop="streetAddress"
+                >ул. Научная, д. 15, корп. 2, офис 404</span
+              >
+            </p>
+            <p>
+              <strong>📧 Email:</strong>
+              <a
+                href="mailto:editor@sciencejournal.com"
+                itemprop="email"
+                style="color: #10cf83"
+                >editor@sciencejournal.com</a
+              >
+            </p>
+            <p>
+              <strong>📞 Тел:</strong>
+              <a
+                href="tel:+375291234567"
+                itemprop="telephone"
+                style="color: #10cf83"
+                >+375 (29) 123-45-67</a
+              >
+            </p>
+          </address>
+
+          <h2 class="article__subtitle">Обратная связь</h2>
+
+          <form
+            id="contactForm"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+              max-width: 500px;
+            "
+          >
+            <div style="display: flex; flex-direction: column">
+              <label for="name" style="font-weight: 500; margin-bottom: 0.3rem"
+                >Ваше имя:</label
+              >
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                style="
+                  padding: 0.8rem;
+                  border: 1px solid #ccc;
+                  border-radius: 8px;
+                "
+              />
+            </div>
+            <div style="display: flex; flex-direction: column">
+              <label for="email" style="font-weight: 500; margin-bottom: 0.3rem"
+                >Ваш Email:</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                style="
+                  padding: 0.8rem;
+                  border: 1px solid #ccc;
+                  border-radius: 8px;
+                "
+              />
+            </div>
+            <div style="display: flex; flex-direction: column">
+              <label
+                for="message"
+                style="font-weight: 500; margin-bottom: 0.3rem"
+                >Сообщение:</label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                style="
+                  padding: 0.8rem;
+                  border: 1px solid #ccc;
+                  border-radius: 8px;
+                  resize: vertical;
+                "
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              style="
+                background-color: #10cf83;
+                color: white;
+                padding: 1rem;
+                border: none;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 0.5rem;
+              "
+            >
+              Отправить письмо
+            </button>
+          </form>
+
+          <div
+            id="successMessage"
+            style="
+              display: none;
+              padding: 1rem;
+              background-color: #e8f5e9;
+              border: 1px solid #10cf83;
+              border-radius: 8px;
+              text-align: center;
+              max-width: 500px;
+              margin-top: 1rem;
+              color: #2e7d32;
+              font-weight: 500;
+            "
+          >
+            Сообщение успешно отправлено!
+          </div>
+
+          <script>
+            const form = document.getElementById("contactForm");
+            const successMsg = document.getElementById("successMessage");
+
+            form.addEventListener("submit", function (event) {
+              event.preventDefault();
+              form.reset();
+              successMsg.style.display = "block";
+              setTimeout(() => {
+                successMsg.style.display = "none";
+              }, 1000);
+            });
+          </script>
+        </article>
+
+        <aside class="sidebar">
+          <h2 class="sidebar__title">Режим работы</h2>
+          <ul class="sidebar__list">
+            <li class="sidebar__item">Пн-Пт: 09:00 - 18:00</li>
+            <li class="sidebar__item">Сб-Вс: Выходной</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__text">
+        &copy; 2026 ScienceJournal. Все материалы рецензируются.
+      </p>
+    </footer>
+  </body>
+</html>

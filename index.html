@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScienceJournal — Влияние квантовых вычислений на криптографию</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page">
+    <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="header">
+      <div class="header__logo">ScienceJournal</div>
+
+      <nav class="header__nav">
+        <ul class="header__menu">
+          <li class="header__menu-item">
+            <a href="index.html" class="header__menu-link">Главная</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="articles.html" class="header__menu-link">Статьи</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="authors.html" class="header__menu-link">Авторам</a>
+          </li>
+          <li class="header__menu-item">
+            <a href="contacts.html" class="header__menu-link">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main__container">
+        <article
+          class="article"
+          itemscope
+          itemtype="https://schema.org/ScholarlyArticle"
+        >
+          <header class="article__header">
+            <h1 class="article__title" itemprop="headline">
+              Влияние квантовых вычислений на современную криптографию
+            </h1>
+
+            <img
+              src="images/image1.png"
+              alt="Обложка статьи: концепт квантовых вычислений"
+              class="article__img"
+            />
+
+            <div class="article__meta">
+              <span
+                class="article__author"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                Автор: <span itemprop="name">Д-р Алексей Смирнов</span>
+              </span>
+              <span class="article__date">
+                Опубликовано:
+                <time datetime="2025-11-15" itemprop="datePublished"
+                  >15 ноября 2025</time
+                >
+              </span>
+            </div>
+          </header>
+
+          <section class="article__content">
+            <h2 class="article__subtitle">Аннотация</h2>
+            <p class="article__text">
+              В данной статье рассматривается потенциальная угроза, которую
+              представляют квантовые компьютеры для алгоритмов шифрования, таких
+              как RSA и ECC...
+            </p>
+
+            <figure class="article__figure">
+              <img
+                src="images/image2.png"
+                alt="Квантовый компьютер внутри криостата со множеством золотых проводов"
+                class="article__img"
+              />
+              <figcaption class="article__figcaption">
+                Рис. 1. Современный квантовый процессор в лаборатории.
+              </figcaption>
+            </figure>
+
+            <h2 class="article__subtitle">Введение в проблему</h2>
+            <p class="article__text">
+              С развитием алгоритма Шора стало очевидно, что классическая
+              криптография нуждается в пересмотре...
+            </p>
+
+            <h3 class="article__sub-subtitle">Уязвимость алгоритма RSA</h3>
+            <p class="article__text">
+              Асимметричные алгоритмы опираются на сложность факторизации
+              больших чисел...
+            </p>
+
+            <figure class="article__figure">
+              <img
+                src="images/image3.png"
+                alt="Схема алгоритма RSA"
+                class="article__img"
+              />
+              <figcaption class="article__figcaption">
+                Рис. 2. Схема работы алгоритма RSA.
+              </figcaption>
+            </figure>
+
+            <h2 class="article__subtitle">Постквантовая криптография</h2>
+            <p class="article__text">
+              Национальный институт стандартов и технологий (NIST) уже начал
+              проводить тестирования уровней защиты...
+            </p>
+
+            <figure class="article__figure">
+              <img
+                src="images/image4.png"
+                alt="Таблица уровней защиты NIST"
+                class="article__img"
+              />
+              <figcaption class="article__figcaption">
+                Рис. 3. Таблица уровней защиты NIST для классической и квантовой
+                криптографии.
+              </figcaption>
+            </figure>
+          </section>
+        </article>
+
+        <aside class="sidebar">
+          <h2 class="sidebar__title">Популярные публикации</h2>
+          <ul class="sidebar__list">
+            <li class="sidebar__item">
+              <a href="#" class="sidebar__link"
+                >Основы машинного обучения в физике</a
+              >
+            </li>
+            <li class="sidebar__item">
+              <a href="#" class="sidebar__link"
+                >Новые материалы для солнечных батарей</a
+              >
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__text">
+        &copy; 2026 ScienceJournal. Все материалы рецензируются.
+      </p>
+    </footer>
+  </body>
+</html>
