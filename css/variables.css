@@ -1,0 +1,38 @@
+:root {
+  /* Цвета (Colors) — изменены названия под инструкции */
+  --color-primary: #323b50; /* Фон шапки и подвала */
+  --color-accent: #10cf83; /* Зеленый акцент */
+  --color-white: #ffffff; /* Чистый белый */
+  --color-background: #f4f6f8; /* Фон страницы (ранее --color-bg-page) */
+  --color-surface: #ffffff; /* Фон карточек/секций */
+
+  /* Цвета текста (Text Colors) */
+  --color-text: #333333; /* Основной текст (ранее --text-main) */
+  --text-heading: #111111;
+  --text-muted: #666666;
+  --text-light: #777777;
+
+  /* Типографика (Typography) */
+  --font-family-main: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-line-height: 1.6;
+
+  /* Отступы и макет (Spacing & Layout) — добавлены системные отступы */
+  --spacing-sm: 1rem; /* Малый отступ (ранее --padding-inline) */
+  --spacing-md: 2.5rem; /* Средний отступ (ранее --padding-section) */
+  --container-max-width: 1200px;
+  --gap-grid: 2.5rem;
+
+  /* Границы и радиус (Borders & Radius) */
+  --border-light: 1px solid #f0f0f0;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+
+  /* Тени (Shadows) */
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  /* Анимации (Transitions) */
+  --transition-speed: 0.3s;
+  --transition-ease: ease;
+}

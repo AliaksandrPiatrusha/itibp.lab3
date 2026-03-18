@@ -1,0 +1,45 @@
+.main {
+  /* Позволяет контенту занимать всё свободное место, прижимая футер вниз */
+  flex-grow: 1;
+  padding: var(--spacing-md);
+}
+
+.main__container {
+  display: grid;
+  /* По умолчанию (для мобильных) контент идет в одну колонку */
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+
+  /* Центрирование контейнера на больших экранах */
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+/* Назначение областей для работы сложного макета (Шаг 7) */
+.article {
+  grid-area: content;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+/* --- Адаптивная сетка --- */
+
+/* Планшеты (от 768px) */
+@media (min-width: 768px) {
+  .main__container {
+    /* Сетка делится на две равные колонки */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Десктопы (от 1024px) */
+@media (min-width: 1024px) {
+  .main__container {
+    /* Статья занимает 2 части пространства, сайдбар — 1 часть */
+    grid-template-columns: 2fr 1fr;
+    /* Использование именованных областей для сложной раскладки */
+    grid-template-areas: "content sidebar";
+  }
+}
