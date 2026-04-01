@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Контакты — ScienceJournal</title>
-    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="page">
     <a href="#main" class="skip-link">Перейти к основному содержимому</a>
@@ -63,7 +64,11 @@
               <a
                 href="mailto:editor@sciencejournal.com"
                 itemprop="email"
-                style="color: #10cf83"
+                style="
+                  color: var(--color-accent);
+                  text-decoration: none;
+                  font-weight: 500;
+                "
                 >editor@sciencejournal.com</a
               >
             </p>
@@ -72,7 +77,11 @@
               <a
                 href="tel:+375291234567"
                 itemprop="telephone"
-                style="color: #10cf83"
+                style="
+                  color: var(--color-accent);
+                  text-decoration: none;
+                  font-weight: 500;
+                "
                 >+375 (29) 123-45-67</a
               >
             </p>
@@ -80,16 +89,11 @@
 
           <h2 class="article__subtitle">Обратная связь</h2>
 
-          <form
-            id="contactForm"
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 1rem;
-              max-width: 500px;
-            "
-          >
-            <div style="display: flex; flex-direction: column">
+          <form id="contactForm" class="contact-form" style="max-width: 500px">
+            <div
+              class="contact-form__group"
+              style="display: flex; flex-direction: column; margin-bottom: 1rem"
+            >
               <label for="name" style="font-weight: 500; margin-bottom: 0.3rem"
                 >Ваше имя:</label
               >
@@ -98,14 +102,14 @@
                 id="name"
                 name="name"
                 required
-                style="
-                  padding: 0.8rem;
-                  border: 1px solid #ccc;
-                  border-radius: 8px;
-                "
+                class="contact-form__input"
               />
             </div>
-            <div style="display: flex; flex-direction: column">
+
+            <div
+              class="contact-form__group"
+              style="display: flex; flex-direction: column; margin-bottom: 1rem"
+            >
               <label for="email" style="font-weight: 500; margin-bottom: 0.3rem"
                 >Ваш Email:</label
               >
@@ -114,14 +118,14 @@
                 id="email"
                 name="email"
                 required
-                style="
-                  padding: 0.8rem;
-                  border: 1px solid #ccc;
-                  border-radius: 8px;
-                "
+                class="contact-form__input"
               />
             </div>
-            <div style="display: flex; flex-direction: column">
+
+            <div
+              class="contact-form__group"
+              style="display: flex; flex-direction: column; margin-bottom: 1rem"
+            >
               <label
                 for="message"
                 style="font-weight: 500; margin-bottom: 0.3rem"
@@ -132,38 +136,24 @@
                 name="message"
                 rows="5"
                 required
-                style="
-                  padding: 0.8rem;
-                  border: 1px solid #ccc;
-                  border-radius: 8px;
-                  resize: vertical;
-                "
+                class="contact-form__input"
+                style="resize: vertical"
               ></textarea>
             </div>
-            <button
-              type="submit"
-              style="
-                background-color: #10cf83;
-                color: white;
-                padding: 1rem;
-                border: none;
-                border-radius: 8px;
-                font-weight: bold;
-                cursor: pointer;
-                margin-top: 0.5rem;
-              "
-            >
+
+            <button type="submit" class="contact-form__button">
               Отправить письмо
             </button>
           </form>
 
           <div
             id="successMessage"
+            class="contact-form__success"
             style="
               display: none;
               padding: 1rem;
               background-color: #e8f5e9;
-              border: 1px solid #10cf83;
+              border: 1px solid var(--color-accent);
               border-radius: 8px;
               text-align: center;
               max-width: 500px;
@@ -185,7 +175,7 @@
               successMsg.style.display = "block";
               setTimeout(() => {
                 successMsg.style.display = "none";
-              }, 1000);
+              }, 3000); // Увеличил время показа до 3 секунд для читаемости
             });
           </script>
         </article>

@@ -1,0 +1,33 @@
+.main {
+  flex-grow: 1;
+  padding: var(--spacing-md);
+}
+
+.main__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.article {
+  grid-area: content;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+@media (min-width: 768px) {
+  .main__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .main__container {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "content sidebar";
+  }
+}

@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Статьи — ScienceJournal</title>
-    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="page">
     <a href="#main" class="skip-link">Перейти к основному содержимому</a>
@@ -45,7 +46,9 @@
               itemprop="headline"
               style="margin-top: 0"
             >
-              <a href="index.html" style="color: #323b50; text-decoration: none"
+              <a
+                href="index.html"
+                style="color: var(--color-primary); text-decoration: none"
                 >Влияние квантовых вычислений на современную криптографию</a
               >
             </h2>
@@ -61,7 +64,28 @@
             </p>
           </article>
         </section>
+
+        <aside class="sidebar">
+          <h2 class="sidebar__title">Категории</h2>
+          <ul class="sidebar__list">
+            <li class="sidebar__item">
+              <a href="#" class="sidebar__link">Физика</a>
+            </li>
+            <li class="sidebar__item">
+              <a href="#" class="sidebar__link">Кибербезопасность</a>
+            </li>
+            <li class="sidebar__item">
+              <a href="#" class="sidebar__link">Биотехнологии</a>
+            </li>
+          </ul>
+        </aside>
       </div>
     </main>
+
+    <footer class="footer">
+      <p class="footer__text">
+        &copy; 2026 ScienceJournal. Все материалы рецензируются.
+      </p>
+    </footer>
   </body>
 </html>
