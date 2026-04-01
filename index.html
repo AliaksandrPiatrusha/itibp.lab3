@@ -8,6 +8,20 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="page">
+    <div
+      id="progress-bar"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: var(--color-accent);
+        z-index: 9999;
+        transition: width 0.1s;
+      "
+    ></div>
+
     <a href="#main" class="skip-link">Перейти к основному содержимому</a>
 
     <header class="header">
@@ -36,13 +50,30 @@
             <li class="header__menu-item">
               <a href="contacts.html" class="header__menu-link">Контакты</a>
             </li>
+            <li class="header__menu-item">
+              <button
+                id="openAuth"
+                style="
+                  background: var(--color-accent);
+                  color: white;
+                  border: none;
+                  padding: 5px 15px;
+                  border-radius: 5px;
+                  cursor: pointer;
+                  font-weight: 500;
+                  font-family: inherit;
+                "
+              >
+                Войти
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="main" class="main">
-      <div class="main__container">
+      <div class="main__container" id="main-container">
         <article
           class="article"
           itemscope
@@ -75,6 +106,22 @@
                 >
               </span>
             </div>
+
+            <button
+              class="cite-btn"
+              style="
+                margin-top: 1.5rem;
+                background: var(--color-primary);
+                color: white;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-family: inherit;
+              "
+            >
+              Цитировать статью
+            </button>
           </header>
 
           <section class="article__content">
@@ -162,5 +209,102 @@
         &copy; 2026 ScienceJournal. Все материалы рецензируются.
       </p>
     </footer>
+
+    <div
+      id="modalAuth"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 12px;
+          width: 350px;
+          box-shadow: var(--shadow-sm);
+          position: relative;
+        "
+      >
+        <h3
+          style="
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            font-size: 1.5rem;
+          "
+        >
+          Авторизация
+        </h3>
+        <form id="loginForm">
+          <div style="margin-bottom: 1.2rem">
+            <label
+              for="authEmail"
+              style="
+                display: block;
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+                font-weight: 500;
+              "
+              >Ваш Email:</label
+            >
+            <input
+              type="email"
+              id="authEmail"
+              placeholder="example@mail.com"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                font-family: inherit;
+              "
+            />
+          </div>
+          <button
+            type="submit"
+            style="
+              width: 100%;
+              background: var(--color-accent);
+              color: white;
+              border: none;
+              padding: 12px;
+              border-radius: 6px;
+              font-weight: bold;
+              cursor: pointer;
+              font-family: inherit;
+              font-size: 1rem;
+            "
+          >
+            Войти
+          </button>
+        </form>
+        <button
+          id="closeModal"
+          style="
+            margin-top: 1rem;
+            background: none;
+            border: none;
+            color: #777;
+            width: 100%;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+          "
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+
+    <script src="js/script.js" type="module"></script>
   </body>
 </html>
