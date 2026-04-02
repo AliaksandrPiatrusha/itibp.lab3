@@ -37,6 +37,9 @@ authEmail?.addEventListener("blur", () => {
   clearErrors(authEmail);
   if (!validateEmail(authEmail.value)) {
     showError(authEmail, "Введите корректный email-адрес");
+    console.error(
+      `[Validation Error]: Введен некорректный email: "${authEmail.value}"`,
+    );
   }
 });
 
@@ -49,6 +52,9 @@ loginForm?.addEventListener("submit", (event) => {
     toggleModal(false);
   } else {
     showError(authEmail, "Ошибка: проверьте данные");
+    console.error(
+      "[Form Submit]: Отправка заблокирована. Email не прошел валидацию.",
+    );
   }
 });
 
