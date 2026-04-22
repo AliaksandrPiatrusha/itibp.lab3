@@ -8,74 +8,199 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="page">
+    <div
+      id="progress-bar"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: var(--color-accent);
+        z-index: 9999;
+        transition: width 0.1s;
+      "
+    ></div>
+
     <a href="#main" class="skip-link">Перейти к основному содержимому</a>
 
     <header class="header">
-      <div class="header__logo">ScienceJournal</div>
-      <nav class="header__nav">
-        <ul class="header__menu">
-          <li class="header__menu-item">
-            <a href="index.html" class="header__menu-link">Главная</a>
-          </li>
-          <li class="header__menu-item">
-            <a href="articles.html" class="header__menu-link">Статьи</a>
-          </li>
-          <li class="header__menu-item">
-            <a href="authors.html" class="header__menu-link">Авторам</a>
-          </li>
-          <li class="header__menu-item">
-            <a href="contacts.html" class="header__menu-link">Контакты</a>
-          </li>
-        </ul>
-      </nav>
+      <div class="header__container">
+        <div class="header__logo">ScienceJournal</div>
+
+        <input type="checkbox" id="burger-toggle" class="burger-checkbox" />
+
+        <label for="burger-toggle" class="burger-label">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </label>
+
+        <nav class="header__nav">
+          <ul class="header__menu">
+            <li class="header__menu-item">
+              <a href="index.html" class="header__menu-link">Главная</a>
+            </li>
+            <li class="header__menu-item">
+              <a href="articles.html" class="header__menu-link">Статьи</a>
+            </li>
+            <li class="header__menu-item">
+              <a href="authors.html" class="header__menu-link">Авторам</a>
+            </li>
+            <li class="header__menu-item">
+              <a href="contacts.html" class="header__menu-link">Контакты</a>
+            </li>
+            <li class="header__menu-item">
+              <button
+                id="openAuth"
+                style="
+                  background: var(--color-accent);
+                  color: white;
+                  border: none;
+                  padding: 5px 15px;
+                  border-radius: 5px;
+                  cursor: pointer;
+                  font-weight: 500;
+                  font-family: inherit;
+                "
+              >
+                Войти
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main id="main" class="main">
       <div class="main__container">
         <section class="article">
-          <h1 class="article__title">Все публикации</h1>
-          <p class="article__text">Архив научных статей нашего журнала.</p>
+          <h1 class="article__title">Поиск публикаций</h1>
+          <p class="article__text">
+            Ищите научные статьи по глобальной базе данных CrossRef или
+            просматривайте сохраненные закладки.
+          </p>
 
-          <article
-            style="border-bottom: 1px solid #eee; padding: 1.5rem 0"
-            itemscope
-            itemtype="https://schema.org/ScholarlyArticle"
+          <div
+            class="controls-panel"
+            style="
+              margin-bottom: 2rem;
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
           >
-            <h2
-              class="article__subtitle"
-              itemprop="headline"
-              style="margin-top: 0"
+            <form
+              id="search-form"
+              style="display: flex; gap: 10px; flex-grow: 1"
             >
-              <a
-                href="index.html"
-                style="color: var(--color-primary); text-decoration: none"
-                >Влияние квантовых вычислений на современную криптографию</a
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Введите тему, например: machine learning..."
+                style="
+                  flex-grow: 1;
+                  padding: 12px;
+                  border: 1px solid #ccc;
+                  border-radius: 6px;
+                  font-family: inherit;
+                  font-size: 1rem;
+                "
+                required
+              />
+              <button
+                type="submit"
+                style="
+                  background: var(--color-primary);
+                  color: white;
+                  border: none;
+                  padding: 12px 24px;
+                  border-radius: 6px;
+                  cursor: pointer;
+                  font-weight: bold;
+                  font-family: inherit;
+                  font-size: 1rem;
+                "
               >
-            </h2>
-            <div class="article__meta" style="margin-bottom: 1rem">
-              <span itemprop="author">Д-р Алексей Смирнов</span> |
-              <time itemprop="datePublished" datetime="2025-11-15"
-                >15 ноября 2025</time
-              >
-            </div>
-            <p class="article__text">
-              В данной статье рассматривается потенциальная угроза, которую
-              представляют квантовые компьютеры для алгоритмов шифрования...
+                Искать
+              </button>
+            </form>
+            <button
+              id="bookmarks-btn"
+              style="
+                background: #f0f0f0;
+                border: 1px solid #ccc;
+                padding: 12px 24px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-family: inherit;
+                font-weight: 500;
+                font-size: 1rem;
+              "
+            >
+              Мои закладки
+            </button>
+          </div>
+
+          <div id="articles-container">
+            <p
+              style="
+                text-align: center;
+                color: var(--text-muted);
+                padding: 2rem 0;
+              "
+            >
+              Введите запрос для поиска научных статей.
             </p>
-          </article>
+          </div>
         </section>
 
         <aside class="sidebar">
           <h2 class="sidebar__title">Категории</h2>
           <ul class="sidebar__list">
             <li class="sidebar__item">
-              <a href="#" class="sidebar__link">Физика</a>
+              <a
+                href="#"
+                class="sidebar__link"
+                onclick="
+                  document.getElementById('search-input').value = 'Physics';
+                  document
+                    .getElementById('search-form')
+                    .dispatchEvent(new Event('submit'));
+                  return false;
+                "
+                >Физика</a
+              >
             </li>
             <li class="sidebar__item">
-              <a href="#" class="sidebar__link">Кибербезопасность</a>
+              <a
+                href="#"
+                class="sidebar__link"
+                onclick="
+                  document.getElementById('search-input').value =
+                    'Cybersecurity';
+                  document
+                    .getElementById('search-form')
+                    .dispatchEvent(new Event('submit'));
+                  return false;
+                "
+                >Кибербезопасность</a
+              >
             </li>
             <li class="sidebar__item">
-              <a href="#" class="sidebar__link">Биотехнологии</a>
+              <a
+                href="#"
+                class="sidebar__link"
+                onclick="
+                  document.getElementById('search-input').value =
+                    'Biotechnology';
+                  document
+                    .getElementById('search-form')
+                    .dispatchEvent(new Event('submit'));
+                  return false;
+                "
+                >Биотехнологии</a
+              >
             </li>
           </ul>
         </aside>
@@ -87,5 +212,102 @@
         &copy; 2026 ScienceJournal. Все материалы рецензируются.
       </p>
     </footer>
+
+    <div
+      id="modalAuth"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 12px;
+          width: 350px;
+          box-shadow: var(--shadow-sm);
+          position: relative;
+        "
+      >
+        <h3
+          style="
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            font-size: 1.5rem;
+          "
+        >
+          Авторизация
+        </h3>
+        <form id="loginForm">
+          <div style="margin-bottom: 1.2rem">
+            <label
+              for="authEmail"
+              style="
+                display: block;
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+                font-weight: 500;
+              "
+              >Ваш Email:</label
+            >
+            <input
+              type="email"
+              id="authEmail"
+              placeholder="example@mail.com"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                font-family: inherit;
+              "
+            />
+          </div>
+          <button
+            type="submit"
+            style="
+              width: 100%;
+              background: var(--color-accent);
+              color: white;
+              border: none;
+              padding: 12px;
+              border-radius: 6px;
+              font-weight: bold;
+              cursor: pointer;
+              font-family: inherit;
+              font-size: 1rem;
+            "
+          >
+            Войти
+          </button>
+        </form>
+        <button
+          id="closeModal"
+          style="
+            margin-top: 1rem;
+            background: none;
+            border: none;
+            color: #777;
+            width: 100%;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+          "
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+
+    <script src="js/script.js" type="module"></script>
   </body>
 </html>
